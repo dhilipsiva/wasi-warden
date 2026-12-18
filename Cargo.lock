@@ -3002,7 +3002,7 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "ignore",
- "wit-parser 0.258.3",
+ "wit-parser 0.262.0",
 ]
 
 [[package]]
