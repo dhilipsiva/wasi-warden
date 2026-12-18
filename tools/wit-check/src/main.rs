@@ -26,7 +26,7 @@ fn main() -> Result<()> {
         dump_world(&resolve, *world_id, name);
     }
     println!("Files processed:");
-    for path in files {
+    for path in files.paths() {
         println!("  {}", path.display());
     }
     Ok(())
@@ -60,8 +60,8 @@ fn key_to_string(key: &WorldKey) -> String {
 
 fn describe_item(item: &WorldItem) -> String {
     match item {
-        WorldItem::Interface(id) => format!("interface {}", id.index()),
+        WorldItem::Interface { id, .. } => format!("interface {}", id.index()),
         WorldItem::Function(func) => format!("func {}", func.name),
-        WorldItem::Type(id) => format!("type {}", id.index()),
+        WorldItem::Type { id, .. } => format!("type {}", id.index()),
     }
 }
